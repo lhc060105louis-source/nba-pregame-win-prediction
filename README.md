@@ -10,7 +10,7 @@ Can pregame information improve on always picking the home team? This project pr
 
 The last two completed starting lineups and injury reports available 30 minutes before tip-off feed the pregame features. Each model family is selected on 1,230 validation games. All three then save predictions for the same 237 test games before the scoring step reads the outcomes.
 
-The preview loops every 38 seconds. For offline playback, [download the interactive HTML file](docs/pregame-workflow.html), open it in a browser and switch **Live / Still** to **Story**. [View the static overview](docs/pregame-workflow.svg).
+<sub>The preview loops every 38 seconds. For offline playback, <a href="docs/pregame-workflow.html">download the interactive HTML file</a>, open it in a browser and switch <strong>Live / Still</strong> to <strong>Story</strong>. <a href="docs/pregame-workflow.svg">View the static overview</a>.</sub>
 
 ## Results
 
