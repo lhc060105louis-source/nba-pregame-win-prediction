@@ -1,0 +1,98 @@
+{
+  "frozen_utc": "2026-12-06T04:09:39.850117+00:00",
+  "winner": "logistic",
+  "models": {
+    "home": {
+      "trial": 1,
+      "params": {
+        "strategy": "prior",
+        "p_home": 0.5528455284552846
+      },
+      "step": 1,
+      "sha256": "53e6358dade3a23458386e61712fce7843803ddc540cb64bc6f8ed0e676cba40",
+      "train": {
+        "n": 4920,
+        "correct": 2720,
+        "accuracy": 0.5528455284552846,
+        "log_loss": 0.687551435536961
+      },
+      "validation": {
+        "n": 1230,
+        "correct": 682,
+        "accuracy": 0.5544715447154471,
+        "log_loss": 0.6872064363175405
+      }
+    },
+    "logistic": {
+      "trial": 4,
+      "params": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": 0.0,
+        "max_iter": 1000,
+        "n_jobs": null,
+        "penalty": "deprecated",
+        "random_state": 441,
+        "solver": "lbfgs",
+        "tol": 1e-06,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "step": 90,
+      "sha256": "465c07c9c49a8cbd6ffd146f6b7cb2d16edeac17cef4de964b344d7349cffe17",
+      "train": {
+        "n": 4920,
+        "correct": 3195,
+        "accuracy": 0.649390243902439,
+        "log_loss": 0.6238208242121079
+      },
+      "validation": {
+        "n": 1230,
+        "correct": 844,
+        "accuracy": 0.6861788617886179,
+        "log_loss": 0.5985842896712025
+      }
+    },
+    "forest": {
+      "trial": 19,
+      "params": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 5,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 150,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 441,
+        "verbose": 0,
+        "warm_start": true
+      },
+      "step": 150,
+      "sha256": "3ebaad7d2f74b186840999f1a6d3b991f7f836e1e9b8afbdf7deec91cdb3a398",
+      "train": {
+        "n": 4920,
+        "correct": 4389,
+        "accuracy": 0.8920731707317073,
+        "log_loss": 0.43818378622919046
+      },
+      "validation": {
+        "n": 1230,
+        "correct": 840,
+        "accuracy": 0.6829268292682927,
+        "log_loss": 0.6021969117925193
+      }
+    }
+  }
+}

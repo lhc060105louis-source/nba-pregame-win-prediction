@@ -1,0 +1,95 @@
+{
+  "created_utc": "2026-12-06T04:09:33.345251+00:00",
+  "seed": 441,
+  "native_threads": 1,
+  "forest_jobs": 1,
+  "versions": {
+    "python": "3.13.7",
+    "sklearn": "1.8.0",
+    "pandas": "3.0.1",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "joblib": "1.5.3"
+  },
+  "dataset_sha256": {
+    "pregame_features.csv": "b8883313ea1a93f78b589bab23dbdade7f52c89d9e84b75f2f429996e996cc52",
+    "games.csv": "bd96d2d063ca759cacbd6187ab468b209e258662d616e29914455935fca232d2",
+    "test_manifest.csv": "cfb574c2a23068e1062925381f898660b907204c950849bd66b5dbb4d34f2837",
+    "test_manifest.lock.json": "ca8c1ab87374334157f713aab0d3eb997627af08ba68c1947c8eb2fe03bd89ff"
+  },
+  "samples": {
+    "train": {
+      "n": 4920,
+      "first_et": "2021-10-19T19:30:00-04:00",
+      "last_et": "2025-04-13T15:30:00-04:00",
+      "seasons": [
+        "2021-22",
+        "2022-23",
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "validation": {
+      "n": 1230,
+      "first_et": "2025-10-21T19:30:00-04:00",
+      "last_et": "2026-04-12T20:30:00-04:00",
+      "seasons": [
+        "2025-26"
+      ]
+    }
+  },
+  "predictors": [
+    "home_prior_games",
+    "home_season_win_rate",
+    "home_season_pts_for",
+    "home_season_pts_against",
+    "home_last5_games",
+    "home_last5_win_rate",
+    "home_last5_mean_margin",
+    "home_rest_days",
+    "home_starter_changes_last2",
+    "home_core_out",
+    "home_core_questionable",
+    "home_core_doubtful",
+    "away_prior_games",
+    "away_season_win_rate",
+    "away_season_pts_for",
+    "away_season_pts_against",
+    "away_last5_games",
+    "away_last5_win_rate",
+    "away_last5_mean_margin",
+    "away_rest_days",
+    "away_starter_changes_last2",
+    "away_core_out",
+    "away_core_questionable",
+    "away_core_doubtful"
+  ],
+  "imputation": "train median + missing indicators; standardize for logistic only",
+  "grids": {
+    "logistic_C": [
+      0.01,
+      0.1,
+      1.0,
+      10.0
+    ],
+    "forest_max_depth": [
+      4,
+      8,
+      null
+    ],
+    "forest_min_samples_leaf": [
+      5,
+      20
+    ],
+    "forest_n_estimators": [
+      50,
+      150,
+      300
+    ]
+  },
+  "metric_schedule": "Full fixed train and validation after each fitted candidate / forest tree checkpoint",
+  "decision": "Always home for baseline, otherwise home when p(home) >= 0.5",
+  "selection": "Minimize validation binary natural-log loss; keep first candidate on exact tie",
+  "error_example": "First chronological error by validation-selected family",
+  "refit": "Keep fitted training-only model and preprocessing"
+}

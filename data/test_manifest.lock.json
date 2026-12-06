@@ -1,0 +1,20 @@
+{
+  "locked_utc": "2026-12-06T03:53:49.604837+00:00",
+  "candidates": 237,
+  "selected": 237,
+  "sha256": "cfb574c2a23068e1062925381f898660b907204c950849bd66b5dbb4d34f2837",
+  "order": [
+    "start_utc",
+    "game_id"
+  ],
+  "id_system": "Basketball-Reference box score ID",
+  "status_rule": "Box Score link present",
+  "window_et": [
+    "2026-11-01",
+    "2026-12-03"
+  ],
+  "source_sha256": {
+    "NBA_2027_games-november.html": "b8fe005e300659a8cbf722b994fc3869c0f4bb0f15a343587e9a85e98cd20271",
+    "NBA_2027_games-december.html": "1937a1036f6b202e8eddb9f5a4e1d884772bde67d402313aabf55faa02cf0928"
+  }
+}
