@@ -1,0 +1,242 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "NBA pregame win prediction",
+    "subtitle": "Historical backtest for regular-season games",
+    "output": "docs/pregame-workflow.html",
+    "visual_preset": "signal-flow",
+    "quality_profile": "showcase",
+    "feedback_links": false,
+    "legend": {
+      "mode": "hidden"
+    },
+    "repository": {
+      "url": "https://github.com/lhc060105louis-source/nba-pregame-win-prediction",
+      "revision": "925dfa3408c6599638e508a03eba6ab365fa6862"
+    }
+  },
+  "lanes": [
+    {
+      "id": "records",
+      "label": "Game data"
+    },
+    {
+      "id": "models",
+      "label": "Model selection"
+    },
+    {
+      "id": "results",
+      "label": "Test results"
+    }
+  ],
+  "mainPath": [
+    "lock",
+    "verify",
+    "features",
+    "fit",
+    "freeze",
+    "predict",
+    "score",
+    "report"
+  ],
+  "nodes": [
+    {
+      "id": "lock",
+      "lane": "records",
+      "col": 0,
+      "type": "security",
+      "label": "Lock test games",
+      "sublabel": "237 games · no scores",
+      "explanation": "Take every completed regular-season game from November 1 through December 3, 2026. Order the score-free roster by scheduled start and game ID and save its checksum.",
+      "sources": [
+        {
+          "path": "collect_games.py",
+          "line": 110,
+          "end_line": 141
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "lane": "records",
+      "col": 1,
+      "type": "database",
+      "label": "Verify game records",
+      "sublabel": "Times, teams and scores",
+      "explanation": "Build the game table from Basketball-Reference. Check season standings, then cross-check all 237 test games and 16 historical games against box scores.",
+      "sources": [
+        {
+          "path": "collect_games.py",
+          "line": 143,
+          "end_line": 169
+        },
+        {
+          "path": "collect_games.py",
+          "line": 199,
+          "end_line": 228
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "lane": "records",
+      "col": 2,
+      "type": "backend",
+      "label": "Build pregame features",
+      "sublabel": "30 min before tip-off",
+      "explanation": "Use 12 predictors per team, including changes between the last two completed starting fives. Count a core player as absent only for an official Out status available by the cutoff. Keep missing reports unknown. October 2026 supplies 88 games of history.",
+      "sources": [
+        {
+          "path": "build_features.py",
+          "line": 76,
+          "end_line": 132
+        },
+        {
+          "path": "read_injuries.py",
+          "line": 107,
+          "end_line": 136
+        },
+        {
+          "path": "build_features.py",
+          "line": 148,
+          "end_line": 175
+        }
+      ]
+    },
+    {
+      "id": "fit",
+      "lane": "models",
+      "col": 2,
+      "type": "backend",
+      "label": "Log and fit models",
+      "sublabel": "4,920 training games",
+      "explanation": "Create local sample, configuration and metric logs before fitting. Compare always picking home, logistic regression and random forest. Training covers 2021–22 through 2024–25. Fit preprocessing on training data and record accuracy and log loss on both development splits.",
+      "sources": [
+        {
+          "path": "run_backtest.py",
+          "line": 96,
+          "end_line": 137
+        },
+        {
+          "path": "run_backtest.py",
+          "line": 138,
+          "end_line": 164
+        }
+      ]
+    },
+    {
+      "id": "freeze",
+      "lane": "models",
+      "col": 3,
+      "type": "security",
+      "label": "Freeze each model",
+      "sublabel": "1,230 validation games",
+      "explanation": "Keep the settings with the lowest fixed 2025–26 validation log loss within each family. Logistic regression won validation overall. Save the fitted models and selection before using test outcomes.",
+      "sources": [
+        {
+          "path": "run_backtest.py",
+          "line": 126,
+          "end_line": 139
+        },
+        {
+          "path": "run_backtest.py",
+          "line": 157,
+          "end_line": 165
+        }
+      ]
+    },
+    {
+      "id": "predict",
+      "lane": "models",
+      "col": 4,
+      "type": "database",
+      "label": "Save probabilities",
+      "sublabel": "3 models × 237 games",
+      "explanation": "Verify the game roster and model hashes. Write each model’s home-win probabilities in locked game order before loading the final scores for evaluation.",
+      "sources": [
+        {
+          "path": "run_backtest.py",
+          "line": 168,
+          "end_line": 200
+        }
+      ]
+    },
+    {
+      "id": "score",
+      "lane": "results",
+      "col": 4,
+      "type": "backend",
+      "label": "Score predictions",
+      "sublabel": "Accuracy and log loss",
+      "explanation": "Join the saved predictions to the final scores by game ID. Evaluate all three models once on the same 237 games and write the per-game predictions and comparison table.",
+      "sources": [
+        {
+          "path": "run_backtest.py",
+          "line": 197,
+          "end_line": 210
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "lane": "results",
+      "col": 5,
+      "type": "database",
+      "label": "Compare test results",
+      "sublabel": "Forest led with 156/237",
+      "explanation": "Random forest had the highest test accuracy (65.82%) and lowest test log loss (0.6226). Logistic regression picked 149 winners and the home-team baseline picked 122.",
+      "sources": [
+        {
+          "path": "README.md",
+          "line": 5,
+          "end_line": 13
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "lock-verify",
+      "from": "lock",
+      "to": "verify",
+      "variant": "emphasis"
+    },
+    {
+      "id": "verify-features",
+      "from": "verify",
+      "to": "features",
+      "variant": "emphasis"
+    },
+    {
+      "id": "features-fit",
+      "from": "features",
+      "to": "fit",
+      "variant": "emphasis"
+    },
+    {
+      "id": "fit-freeze",
+      "from": "fit",
+      "to": "freeze",
+      "variant": "emphasis"
+    },
+    {
+      "id": "freeze-predict",
+      "from": "freeze",
+      "to": "predict",
+      "variant": "emphasis"
+    },
+    {
+      "id": "predict-score",
+      "from": "predict",
+      "to": "score",
+      "variant": "emphasis"
+    },
+    {
+      "id": "score-report",
+      "from": "score",
+      "to": "report",
+      "variant": "emphasis"
+    }
+  ]
+}

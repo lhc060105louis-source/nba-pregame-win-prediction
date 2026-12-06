@@ -2,6 +2,14 @@
 
 Can pregame information improve on always picking the home team? This project predicts the winner and the probability of a home win in NBA regular-season games, using a cutoff **30 minutes before scheduled tip-off**. On the 237-game test window, the random forest picked 156 winners (65.82%), compared with 122 (51.48%) for the home-team baseline.
 
+## Project workflow
+
+![NBA backtest from locking the test roster and building pregame features through model selection, prediction and scoring](docs/pregame-workflow.svg)
+
+The last two completed starting lineups and injury reports available 30 minutes before tip-off feed the pregame features. Each model family is selected on 1,230 validation games. All three then save predictions for the same 237 test games before the scoring step reads the outcomes.
+
+[Download the interactive diagram](https://raw.githubusercontent.com/lhc060105louis-source/nba-pregame-win-prediction/main/docs/pregame-workflow.html) and open it in a browser to explore each step and its source code.
+
 ## Results
 
 | Method | Train accuracy | Train log loss | Validation accuracy | Validation log loss | Test correct / accuracy | Test log loss |
