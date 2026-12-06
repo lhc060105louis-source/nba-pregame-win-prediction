@@ -370,24 +370,24 @@ svg{font-family:'JetBrains Mono', system-ui, -apple-system, 'Segoe UI', 'PingFan
 @keyframes sf-light-22{0.00000%{opacity:0;transform:translateY(8px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}71.52318%{opacity:0;transform:translateY(8px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}72.31788%{opacity:1;transform:translateY(0px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}81.39073%{opacity:1;transform:translateY(0px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}81.92053%{opacity:0;transform:translateY(-6px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}100.00000%{opacity:0;transform:translateY(-6px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}}
 @keyframes sf-light-23{0.00000%{opacity:0;transform:translateY(8px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}82.11921%{opacity:0;transform:translateY(8px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}82.91391%{opacity:1;transform:translateY(0px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}93.31126%{opacity:1;transform:translateY(0px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}93.84106%{opacity:0;transform:translateY(-6px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}100.00000%{opacity:0;transform:translateY(-6px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}}
 @keyframes sf-light-24{0.00000%{opacity:0;transform:translateY(8px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}94.03974%{opacity:0;transform:translateY(8px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}94.83444%{opacity:1;transform:translateY(0px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}100.00000%{opacity:1;transform:translateY(0px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}100.00000%{opacity:1;transform:translateY(0px);animation-timing-function:cubic-bezier(.22,.7,.2,1)}}
-svg[data-theme="light"][data-archify-bake] :is(#camera-main){animation:sf-light-0 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-token-0-0){animation:sf-light-1 75.5s linear infinite,sf-light-2 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-token-1-0){animation:sf-light-3 75.5s linear infinite,sf-light-4 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-token-2-0){animation:sf-light-5 75.5s linear infinite,sf-light-6 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-token-3-0){animation:sf-light-7 75.5s linear infinite,sf-light-8 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-token-4-0){animation:sf-light-9 75.5s linear infinite,sf-light-10 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-token-5-0){animation:sf-light-11 75.5s linear infinite,sf-light-12 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-token-6-0){animation:sf-light-13 75.5s linear infinite,sf-light-14 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-caption-0){animation:sf-light-15 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-caption-1){animation:sf-light-16 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-caption-2){animation:sf-light-17 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-caption-3){animation:sf-light-18 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-caption-4){animation:sf-light-19 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-caption-5){animation:sf-light-20 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-caption-6){animation:sf-light-21 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-caption-7){animation:sf-light-22 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-caption-8){animation:sf-light-23 75.5s linear infinite}
-svg[data-theme="light"][data-archify-bake] :is(#story-caption-9){animation:sf-light-24 75.5s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#camera-main){animation:sf-light-0 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-token-0-0){animation:sf-light-1 37.75s linear infinite,sf-light-2 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-token-1-0){animation:sf-light-3 37.75s linear infinite,sf-light-4 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-token-2-0){animation:sf-light-5 37.75s linear infinite,sf-light-6 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-token-3-0){animation:sf-light-7 37.75s linear infinite,sf-light-8 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-token-4-0){animation:sf-light-9 37.75s linear infinite,sf-light-10 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-token-5-0){animation:sf-light-11 37.75s linear infinite,sf-light-12 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-token-6-0){animation:sf-light-13 37.75s linear infinite,sf-light-14 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-caption-0){animation:sf-light-15 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-caption-1){animation:sf-light-16 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-caption-2){animation:sf-light-17 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-caption-3){animation:sf-light-18 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-caption-4){animation:sf-light-19 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-caption-5){animation:sf-light-20 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-caption-6){animation:sf-light-21 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-caption-7){animation:sf-light-22 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-caption-8){animation:sf-light-23 37.75s linear infinite}
+svg[data-theme="light"][data-archify-bake] :is(#story-caption-9){animation:sf-light-24 37.75s linear infinite}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}[data-story-tokens],[data-story-token],.story-shared-layer,.story-source-detail{display:none!important}.view-stage{opacity:0!important}#view-main{opacity:1!important}#camera-main{transform:translate(12.908px,103.965px) scale(0.96507)!important}#view-main [data-node-id],#view-main [data-edge-id],#view-main [data-story-edge-id],#view-main [data-story-edge-wrap]{opacity:1!important;visibility:visible!important;transform:none!important;stroke-dashoffset:0!important}.story-caption{opacity:0!important}#story-caption-9{opacity:1!important;transform:none!important}}
 ]]></style><defs><clipPath id="story-diagram-viewport" clipPathUnits="userSpaceOnUse"><rect x="18" y="112" width="924" height="432"/></clipPath></defs><rect width="960" height="560" fill="#f4f9fc"/><g data-story-layer="diagram" clip-path="url(#story-diagram-viewport)"><g id="view-main" class="view-stage" data-native-key="native-light-main" style="opacity:1"><g id="camera-main" style="transform:translate(12.908px,103.965px) scale(0.96507);transform-origin:0 0"><svg viewBox="0 0 944 528" data-layout-contract="readable-v2" role="img" lang="en" aria-labelledby="archify-diagram-title archify-diagram-description" data-preset="signal-flow" data-quality-profile="showcase" data-node-ui="" xmlns="http://www.w3.org/2000/svg" width="944" height="528" data-theme="light" data-archify-bake="static" x="0" y="0">
         <title id="native-light-main-archify-diagram-title">NBA pregame win prediction</title>
