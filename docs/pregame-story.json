@@ -1,0 +1,78 @@
+{
+  "version": 2,
+  "title": "From tip-off times to test results",
+  "intro": "Follow one NBA backtest from the score-free game list to the final comparison.",
+  "outro": "Validation favored logistic regression. Random forest led on the locked test games.",
+  "scenes": [
+    {
+      "title": "Build the game table",
+      "points": [
+        {
+          "anchor": "lock",
+          "title": "Lock the test roster",
+          "text": "Order the 237 completed games by scheduled start and game ID. Save the roster without final scores.",
+          "caption": "Freeze which games will count."
+        },
+        {
+          "anchor": "verify",
+          "via": "lock-verify",
+          "title": "Check the records",
+          "text": "Compare team season totals with standings. Check home and away teams, start times and final scores against individual box scores for every test game and 16 historical games.",
+          "caption": "Verify the records against their sources."
+        },
+        {
+          "anchor": "features",
+          "via": "verify-features",
+          "title": "Set the pregame cutoff",
+          "text": "Compare the two previous starting fives. Count a core absence only when an official Out report was available 30 minutes before tip-off.",
+          "caption": "Use only information available at the cutoff."
+        }
+      ]
+    },
+    {
+      "title": "Train and select models",
+      "points": [
+        {
+          "anchor": "fit",
+          "via": "features-fit",
+          "title": "Start the experiment log",
+          "text": "Record the configuration and seed before fitting. Use 4,920 training games to compare the home-team baseline, logistic regression and random forest.",
+          "caption": "Fit on four regular seasons."
+        },
+        {
+          "anchor": "freeze",
+          "via": "fit-freeze",
+          "title": "Select using validation loss",
+          "text": "Evaluate on the fixed 1,230-game validation season. Keep the lowest-log-loss configuration in each family and save the fitted models.",
+          "caption": "Freeze the models before test scoring."
+        }
+      ]
+    },
+    {
+      "title": "Evaluate the locked test games",
+      "points": [
+        {
+          "anchor": "predict",
+          "via": "freeze-predict",
+          "title": "Save the probabilities",
+          "text": "Check the roster and model hashes. Write the home-win probability from each model for each of the 237 locked games.",
+          "caption": "Save all predictions before loading scores."
+        },
+        {
+          "anchor": "score",
+          "via": "predict-score",
+          "title": "Join the final scores",
+          "text": "Match predictions to results by game ID. Compute accuracy for winner picks and log loss for the predicted probabilities.",
+          "caption": "Score all three methods on the same games."
+        },
+        {
+          "anchor": "report",
+          "via": "score-report",
+          "title": "Compare winners picked",
+          "text": "Random forest picked 156 winners, logistic regression 149 and the home-team baseline 122. Random forest also had the lowest test log loss at 0.6226.",
+          "caption": "Random forest led on this test window."
+        }
+      ]
+    }
+  ]
+}

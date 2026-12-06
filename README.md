@@ -4,11 +4,11 @@ Can pregame information improve on always picking the home team? This project pr
 
 ## Project workflow
 
-![NBA backtest from locking the test roster and building pregame features through model selection, prediction and scoring](docs/pregame-workflow.svg)
+![Animated walkthrough of the NBA backtest from locking the roster to scoring the predictions](docs/pregame-playback.svg)
 
 The last two completed starting lineups and injury reports available 30 minutes before tip-off feed the pregame features. Each model family is selected on 1,230 validation games. All three then save predictions for the same 237 test games before the scoring step reads the outcomes.
 
-[Download the interactive diagram](https://raw.githubusercontent.com/lhc060105louis-source/nba-pregame-win-prediction/main/docs/pregame-workflow.html) and open it in a browser to explore each step and its source code.
+The animation above loops automatically. For playback controls, [open the interactive HTML file](docs/pregame-workflow.html), choose **Download raw file** on GitHub, and open the saved file in a browser. Click the **Live / Still** control until it reads **Story**, then press **Play**. Use the slider to revisit a step. [View the static overview](docs/pregame-workflow.svg).
 
 ## Results
 
